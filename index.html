@@ -1088,6 +1088,7 @@ details p{padding-bottom:18px;color:var(--texto-suave)}
   });
   qtd.addEventListener('change',limparQtd);
   atualizarEnc();
+  addEventListener('pageshow',atualizarEnc);
 
   document.getElementById('form-busca').addEventListener('submit',function(e){
     e.preventDefault();

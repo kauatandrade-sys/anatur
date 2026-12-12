@@ -181,6 +181,35 @@ button,input,select{font:inherit;color:inherit}
 .btn-procurar{height:48px;padding:0 44px;font-size:17px}
 .extra{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:15px;cursor:pointer;min-height:44px;width:fit-content}
 .extra input{width:20px;height:20px;accent-color:var(--asfalto);cursor:pointer}
+.enc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--suave)}
+.enc.enc-aberto{grid-template-rows:1fr}
+.enc-dentro{overflow:hidden;min-height:0}
+.enc-corpo{margin-top:8px;padding:20px 0 4px;border-top:1px solid var(--linha);display:grid;gap:18px;opacity:0;transform:translateY(-8px);transition:opacity .25s,transform .45s var(--suave)}
+.enc-aberto .enc-corpo{opacity:1;transform:none;transition-delay:.08s}
+.enc-titulo{font-family:var(--cond);font-weight:700;font-size:20px;line-height:1.2}
+.enc-nota,.enc-aviso{font-size:14px;color:var(--texto-suave);margin-top:2px}
+.enc fieldset{border:0;min-width:0}
+.enc legend,.enc .rotulo{display:block;font-size:14px;color:var(--texto-suave);margin-bottom:6px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border:1px solid #b4bfd1;border-radius:999px;font-size:15px;cursor:pointer;user-select:none;transition:background .2s,border-color .2s,color .2s}
+.chip input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.chip:hover{border-color:var(--asfalto)}
+.chip:has(input:checked){background:var(--asfalto);border-color:var(--asfalto);color:var(--branco)}
+.chip:has(input:checked)::before{content:"✓";font-weight:700}
+.chip:has(input:focus-visible),.seg label:has(input:focus-visible){box-shadow:0 0 0 3px rgba(20,86,184,.35)}
+.enc-linha{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.4fr);gap:14px 16px;align-items:end}
+.qtd{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;height:48px;border:1px solid #b4bfd1;border-radius:var(--raio);overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.qtd:focus-within{border-color:var(--asfalto);box-shadow:0 0 0 3px rgba(20,86,184,.3)}
+.qtd button{border:0;background:var(--papel);font-size:22px;line-height:1;cursor:pointer;transition:background .2s}
+.qtd button:hover{background:var(--linha)}
+.qtd input{border:0;outline:0;text-align:center;font-size:17px;font-weight:700;min-width:0;-moz-appearance:textfield;appearance:textfield;font-variant-numeric:tabular-nums}
+.qtd input::-webkit-inner-spin-button,.qtd input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:3px;height:48px;padding:3px;border:1px solid #b4bfd1;border-radius:var(--raio)}
+.seg label{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:4px;font-size:15px;cursor:pointer;line-height:1.15;padding:0 6px;transition:background .2s,color .2s}
+.seg label:hover{background:var(--papel)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.seg label:has(input:checked){background:var(--asfalto);color:var(--branco)}
+.enc-linha2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 16px}
 
 .esteira-faixa{background:var(--asfalto);color:var(--branco);margin-top:48px}
 .esteira-faixa .wrap{display:flex;align-items:center;gap:16px;padding:10px 0}
@@ -355,6 +384,8 @@ details p{padding-bottom:18px;color:var(--texto-suave)}
   .trocar{margin:-22px 14px -22px auto;transform:rotate(90deg)}
   .trocar:hover{transform:rotate(270deg)}
   .rota .campo:last-child input{padding-left:12px}
+  .enc-linha{grid-template-columns:1fr 1fr}
+  .enc-junto{grid-column:1/-1}
   .esteira-titulo{display:none}
   .cards{grid-template-columns:1fr}
   section{padding:60px 0}
@@ -485,7 +516,68 @@ details p{padding-bottom:18px;color:var(--texto-suave)}
           </div>
           <button class="btn btn-ouro btn-procurar" type="submit">Procurar</button>
         </div>
-        <label class="extra"><input type="checkbox" id="com-encomenda" name="encomenda"> Também quero enviar moto ou encomenda</label>
+        <label class="extra"><input type="checkbox" id="com-encomenda" name="encomenda" aria-controls="painel-encomenda" aria-expanded="false"> Também quero enviar moto ou encomenda</label>
+        <div class="enc" id="painel-encomenda" inert>
+          <div class="enc-dentro">
+            <div class="enc-corpo">
+              <div>
+                <p class="enc-titulo">Conte sobre a sua encomenda</p>
+                <p class="enc-nota">Nada aqui é obrigatório, mas com esses dados a AnaTur confirma o espaço mais rápido.</p>
+              </div>
+              <fieldset>
+                <legend>O que você vai enviar</legend>
+                <div class="chips">
+                  <label class="chip"><input type="checkbox" name="tipo" value="Moto" id="tipo-moto"> Moto</label>
+                  <label class="chip"><input type="checkbox" name="tipo" value="Bicicleta"> Bicicleta</label>
+                  <label class="chip"><input type="checkbox" name="tipo" value="Caixas ou volumes"> Caixas ou volumes</label>
+                  <label class="chip"><input type="checkbox" name="tipo" value="Farinha"> Farinha</label>
+                  <label class="chip"><input type="checkbox" name="tipo" value="Tucupi"> Tucupi</label>
+                  <label class="chip"><input type="checkbox" name="tipo" value="Outros"> Outra coisa</label>
+                </div>
+              </fieldset>
+              <div class="enc-linha">
+                <div class="campo">
+                  <span class="rotulo" id="rot-qtd">Quantidade de itens</span>
+                  <div class="qtd">
+                    <button type="button" data-qtd="-1" aria-label="Diminuir a quantidade">−</button>
+                    <input id="enc-qtd" type="number" inputmode="numeric" min="1" max="50" value="1" aria-labelledby="rot-qtd">
+                    <button type="button" data-qtd="1" aria-label="Aumentar a quantidade">+</button>
+                  </div>
+                </div>
+                <div class="campo">
+                  <label for="enc-peso">Peso aproximado</label>
+                  <div class="caixa">
+                    <select id="enc-peso">
+                      <option value="">Não sei</option><option>Até 10 kg</option><option>De 10 a 30 kg</option><option>De 30 a 60 kg</option><option>Mais de 60 kg</option>
+                    </select>
+                  </div>
+                </div>
+                <fieldset class="campo enc-junto">
+                  <legend>Você vai viajar junto?</legend>
+                  <div class="seg">
+                    <label><input type="radio" name="junto" value="sim" checked> Sim, vou junto</label>
+                    <label><input type="radio" name="junto" value="nao"> Só a encomenda</label>
+                  </div>
+                </fieldset>
+              </div>
+              <div class="enc-linha2">
+                <div class="campo" id="campo-moto" hidden>
+                  <label for="enc-moto">Modelo e ano da moto</label>
+                  <div class="caixa"><input id="enc-moto" autocomplete="off" spellcheck="false" placeholder="Ex.: Honda CG 160, 2022…"></div>
+                </div>
+                <div class="campo">
+                  <label for="enc-desc">O que vai dentro</label>
+                  <div class="caixa"><input id="enc-desc" autocomplete="off" placeholder="Ex.: 2 sacos de farinha de 30 kg…"></div>
+                </div>
+                <div class="campo">
+                  <label for="enc-recebe">Quem recebe no destino</label>
+                  <div class="caixa"><input id="enc-recebe" autocomplete="off" placeholder="Nome e telefone…"></div>
+                </div>
+              </div>
+              <p class="enc-aviso">Toda encomenda é aberta e conferida antes do embarque, e o espaço fica garantido com uma entrada.</p>
+            </div>
+          </div>
+        </div>
       </form>
     </div>
     <div class="esteira-faixa" aria-label="Próximas saídas">
@@ -976,17 +1068,53 @@ details p{padding-bottom:18px;color:var(--texto-suave)}
   });
   atualizarBusca();
 
+  var chkEnc=document.getElementById('com-encomenda'),painelEnc=document.getElementById('painel-encomenda');
+  var selPass=document.getElementById('passageiros'),qtd=document.getElementById('enc-qtd');
+  var tipoMoto=document.getElementById('tipo-moto'),campoMoto=document.getElementById('campo-moto');
+  function soEncomenda(){return chkEnc.checked&&painelEnc.querySelector('input[name="junto"]:checked').value==='nao'}
+  function atualizarEnc(){
+    var on=chkEnc.checked;
+    painelEnc.classList.toggle('enc-aberto',on);
+    painelEnc.inert=!on;
+    chkEnc.setAttribute('aria-expanded',on);
+    campoMoto.hidden=!tipoMoto.checked;
+  }
+  function limparQtd(){var n=parseInt(qtd.value,10);qtd.value=isNaN(n)?1:Math.min(50,Math.max(1,n));return +qtd.value}
+  chkEnc.addEventListener('change',atualizarEnc);
+  tipoMoto.addEventListener('change',atualizarEnc);
+  painelEnc.querySelectorAll('input[name="junto"]').forEach(function(r){r.addEventListener('change',atualizarEnc)});
+  painelEnc.querySelectorAll('[data-qtd]').forEach(function(b){
+    b.addEventListener('click',function(){qtd.value=limparQtd()+(+b.getAttribute('data-qtd'));limparQtd()});
+  });
+  qtd.addEventListener('change',limparQtd);
+  atualizarEnc();
+
   document.getElementById('form-busca').addEventListener('submit',function(e){
     e.preventDefault();
-    var s=sentidoAtual(),op=selData.options[selData.selectedIndex];
-    var msg='Olá, AnaTur! Quero uma passagem de ônibus:\n'+
-      'Sentido: '+NOMES[s][0]+' → '+NOMES[s][1]+'\n'+
-      'Embarque: '+(origem.value.trim()||'a combinar')+'\n'+
-      'Desembarque: '+(destino.value.trim()||'a combinar')+'\n'+
-      'Saída: '+(op&&op.value?op.text:'próxima data disponível')+'\n'+
-      'Passageiros: '+document.getElementById('passageiros').value+
-      (document.getElementById('com-encomenda').checked?'\nTambém quero enviar moto ou encomenda.':'');
-    window.open(zap(msg),'_blank','noopener');
+    var s=sentidoAtual(),op=selData.options[selData.selectedIndex],so=soEncomenda();
+    var linhas=[
+      so?'Olá, AnaTur! Quero enviar uma encomenda:':'Olá, AnaTur! Quero uma passagem de ônibus:',
+      'Sentido: '+NOMES[s][0]+' → '+NOMES[s][1],
+      (so?'Sai de: ':'Embarque: ')+(origem.value.trim()||'a combinar'),
+      (so?'Vai para: ':'Desembarque: ')+(destino.value.trim()||'a combinar'),
+      'Saída: '+(op&&op.value?op.text:'próxima data disponível')
+    ];
+    if(!so)linhas.push('Passageiros: '+selPass.value);
+    if(chkEnc.checked){
+      var tipos=[].map.call(painelEnc.querySelectorAll('input[name="tipo"]:checked'),function(i){return i.value});
+      var n=limparQtd(),moto=document.getElementById('enc-moto').value.trim();
+      var peso=document.getElementById('enc-peso').value,desc=document.getElementById('enc-desc').value.trim(),recebe=document.getElementById('enc-recebe').value.trim();
+      linhas.push('',so?'Sobre a encomenda:':'Também vou enviar uma encomenda:');
+      linhas.push('O que é: '+(tipos.length?tipos.join(', '):'a informar'));
+      linhas.push('Quantidade: '+n+(n===1?' item':' itens'));
+      if(tipoMoto.checked&&moto)linhas.push('Moto: '+moto);
+      linhas.push('Peso aproximado: '+(peso||'não sei'));
+      if(desc)linhas.push('O que vai dentro: '+desc);
+      if(recebe)linhas.push('Quem recebe: '+recebe);
+    }
+    var link=document.createElement('a');
+    link.href=zap(linhas.join('\n'));link.target='_blank';link.rel='noopener';
+    document.body.appendChild(link);link.click();link.remove();
   });
 
   document.getElementById('btn-encomenda').href=zap('Olá, AnaTur! Quero marcar o transporte de uma encomenda. O que vou enviar: ');
